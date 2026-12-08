@@ -3657,7 +3657,7 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTI20QWaylandShellPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI20QWaylandShellSurface@Qt_6 6.12.0
  _ZTI20QWaylandTouchPrivate@Qt_6_PRIVATE_API 6.12.0
- _ZTI21QWaylandKeymapPrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTI21QWaylandKeymapPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI21QWaylandOutputPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI21QWaylandShellTemplateI15QWaylandWlShellE@Qt_6 6.12.0
  _ZTI21QWaylandShellTemplateI16QWaylandXdgShellE@Qt_6 6.12.0
@@ -3690,7 +3690,7 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTI26QWaylandXdgOutputV1Private@Qt_6_PRIVATE_API 6.12.0
  _ZTI26QWaylandXdgToplevelPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI27QWaylandCompositorExtension@Qt_6 6.12.0
- _ZTI27QWaylandQuickSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTI27QWaylandQuickSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI27QWaylandShellSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI28QWaylandIdleInhibitManagerV1@Qt_6 6.12.0
  _ZTI28QWaylandShellSurfaceTemplateI18QWaylandIviSurfaceE@Qt_6 6.12.0
@@ -3709,7 +3709,7 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTI31QWaylandXdgToplevelDecorationV1@Qt_6_PRIVATE_API 6.12.0
  _ZTI32QWaylandQtTextInputMethodManager@Qt_6 6.12.0
  _ZTI32QWaylandQtTextInputMethodPrivate@Qt_6_PRIVATE_API 6.12.0
- _ZTI33QWaylandInputMethodControlPrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTI33QWaylandInputMethodControlPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTI33QWaylandTextInputManagerV3Private@Qt_6_PRIVATE_API 6.12.0
  _ZTI33QWaylandXdgOutputManagerV1Private@Qt_6_PRIVATE_API 6.12.0
  _ZTI34QWaylandCompositorExtensionPrivate@Qt_6_PRIVATE_API 6.12.0
@@ -3736,116 +3736,116 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTI45QWaylandTextureSharingExtensionQuickExtension@Qt_6 6.12.0
  _ZTI46QWaylandQtTextInputMethodManagerQuickExtension@Qt_6 6.12.0
  _ZTI46QWaylandQuickCompositorQuickExtensionContainer@Qt_6_PRIVATE_API 6.12.0
- _ZTIN15QtWaylandServer10wl_pointer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer10wl_pointer8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer10wl_pointerE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer10wl_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer10wl_surface8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer10wl_surfaceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11ivi_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11ivi_surface8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11ivi_surfaceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11wl_callback8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11wl_callback8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11wl_callbackE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11wl_keyboard8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11wl_keyboard8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11wl_keyboardE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11wl_shm_pool8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11wl_shm_pool8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11wl_shm_poolE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11wl_viewport8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11wl_viewport8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11wl_viewportE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11wp_viewport8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11wp_viewport8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11wp_viewportE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11xdg_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11xdg_surface8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11xdg_surfaceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer11xdg_wm_base8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer11xdg_wm_base8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer11xdg_wm_baseE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer12xdg_toplevel8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer12xdg_toplevel8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer12xdg_toplevelE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer13wl_compositor8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer13wl_compositor8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer13wl_compositorE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer13wl_data_offer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer13wl_data_offer8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer13wl_data_offerE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer13wl_subsurface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer13wl_subsurface8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer13wl_subsurfaceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer13wp_viewporter8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer13wp_viewporter8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer13wp_viewporterE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer13xdg_dialog_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer13xdg_dialog_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer13xdg_dialog_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer14wl_data_device8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer14wl_data_device8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer14wl_data_deviceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer14wl_data_source8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer14wl_data_source8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer14wl_data_sourceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer14xdg_positioner8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer14xdg_positioner8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer14xdg_positionerE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer14zxdg_output_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer14zxdg_output_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer14zxdg_output_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer15ivi_application8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer15ivi_application8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer15ivi_applicationE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer15wp_presentation8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer15wp_presentation8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer15wp_presentationE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer16qt_server_buffer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer16qt_server_buffer8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer16qt_server_bufferE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer16qt_windowmanager8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer16qt_windowmanager8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer16qt_windowmanagerE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer16wl_shell_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer16wl_shell_surface8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer16wl_shell_surfaceE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer16wl_subcompositor8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer16wl_subcompositor8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer16wl_subcompositorE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer16xdg_wm_dialog_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer16xdg_wm_dialog_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer16xdg_wm_dialog_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer17zwp_text_input_v28ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer17zwp_text_input_v28ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer17zwp_text_input_v2E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer17zwp_text_input_v38ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer17zwp_text_input_v38ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer17zwp_text_input_v3E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer21zwp_idle_inhibitor_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer21zwp_idle_inhibitor_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer21zwp_idle_inhibitor_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer22wl_data_device_manager8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer22wl_data_device_manager8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer22wl_data_device_managerE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer22zqt_texture_sharing_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer22zqt_texture_sharing_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer22zqt_texture_sharing_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer22zxdg_output_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer22zxdg_output_manager_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer22zxdg_output_manager_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer23qt_hardware_integration8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer23qt_hardware_integration8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer23qt_hardware_integrationE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer23qt_text_input_method_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer23qt_text_input_method_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer23qt_text_input_method_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer24wp_presentation_feedback8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer24wp_presentation_feedback8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer24wp_presentation_feedbackE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer25zwp_text_input_manager_v28ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer25zwp_text_input_manager_v28ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer25zwp_text_input_manager_v2E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer25zwp_text_input_manager_v38ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer25zwp_text_input_manager_v38ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer25zwp_text_input_manager_v3E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer26zxdg_decoration_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer26zxdg_decoration_manager_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer26zxdg_decoration_manager_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer27zwp_idle_inhibit_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer27zwp_idle_inhibit_manager_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer27zwp_idle_inhibit_manager_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer27zxdg_toplevel_decoration_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer27zxdg_toplevel_decoration_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer27zxdg_toplevel_decoration_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer31qt_text_input_method_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer31qt_text_input_method_manager_v18ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer31qt_text_input_method_manager_v1E@Qt_6 6.12.0
- _ZTIN15QtWaylandServer6wl_shm8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer6wl_shm8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer6wl_shmE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer7wl_seat8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer7wl_seat8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer7wl_seatE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer8wl_fixes8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer8wl_fixes8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer8wl_fixesE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer8wl_shell8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer8wl_shell8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer8wl_shellE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer8wl_touch8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer8wl_touch8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer8wl_touchE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer9wl_buffer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer9wl_buffer8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer9wl_bufferE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer9wl_output8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer9wl_output8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer9wl_outputE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer9wl_region8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer9wl_region8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer9wl_regionE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer9wl_scaler8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer9wl_scaler8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer9wl_scalerE@Qt_6 6.12.0
- _ZTIN15QtWaylandServer9xdg_popup8ResourceE@Qt_6 6.12.0
+ (optional)_ZTIN15QtWaylandServer9xdg_popup8ResourceE@Qt_6 6.12.0
  _ZTIN15QtWaylandServer9xdg_popupE@Qt_6 6.12.0
  _ZTIN22QWaylandSurfacePrivate10SubsurfaceE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN25QWaylandViewporterPrivate8ViewportE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN35QWaylandIdleInhibitManagerV1Private9InhibitorE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN9QtWayland12ClientBufferE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN9QtWayland12ServerBufferE@Qt_6_PRIVATE_API 6.12.0
- _ZTIN9QtWayland13BufferManagerE@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTIN9QtWayland13BufferManagerE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN9QtWayland18SharedMemoryBufferE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN9QtWayland23ClientBufferIntegrationE@Qt_6_PRIVATE_API 6.12.0
  _ZTIN9QtWayland23ServerBufferIntegrationE@Qt_6_PRIVATE_API 6.12.0
@@ -4122,10 +4122,10 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTV19QWaylandXdgToplevel@Qt_6 6.12.0
  _ZTV20QWaylandMouseTracker@Qt_6_PRIVATE_API 6.12.0
  _ZTV20QWaylandQuickSurface@Qt_6 6.12.0
- _ZTV20QWaylandShellPrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV20QWaylandShellPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV20QWaylandShellSurface@Qt_6 6.12.0
  _ZTV20QWaylandTouchPrivate@Qt_6_PRIVATE_API 6.12.0
- _ZTV21QWaylandKeymapPrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV21QWaylandKeymapPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV21QWaylandOutputPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV21QWaylandXdgPositioner@Qt_6_PRIVATE_API 6.12.0
  _ZTV22QWaylandIviApplication@Qt_6 6.12.0
@@ -4156,8 +4156,8 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTV26QWaylandXdgOutputV1Private@Qt_6_PRIVATE_API 6.12.0
  _ZTV26QWaylandXdgToplevelPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV27QWaylandCompositorExtension@Qt_6 6.12.0
- _ZTV27QWaylandQuickSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
- _ZTV27QWaylandShellSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV27QWaylandQuickSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV27QWaylandShellSurfacePrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV28QWaylandIdleInhibitManagerV1@Qt_6 6.12.0
  _ZTV29QWaylandIviApplicationPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV29QWaylandQuickShellEventFilter@Qt_6_PRIVATE_API 6.12.0
@@ -4172,22 +4172,22 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTV31QWaylandXdgToplevelDecorationV1@Qt_6_PRIVATE_API 6.12.0
  _ZTV32QWaylandQtTextInputMethodManager@Qt_6 6.12.0
  _ZTV32QWaylandQtTextInputMethodPrivate@Qt_6_PRIVATE_API 6.12.0
- _ZTV33QWaylandInputMethodControlPrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV33QWaylandInputMethodControlPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV33QWaylandTextInputManagerV3Private@Qt_6_PRIVATE_API 6.12.0
  _ZTV33QWaylandXdgOutputManagerV1Private@Qt_6_PRIVATE_API 6.12.0
- _ZTV34QWaylandCompositorExtensionPrivate@Qt_6_PRIVATE_API 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI18QWaylandViewporterE@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI22QWaylandIviApplicationE@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI23QWaylandQtWindowManagerE@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI24QWaylandPresentationTimeE@Qt_6_PRIVATE_API 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI24QWaylandTextInputManagerE@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI25QWaylandXdgDialogV1GlobalE@Qt_6_PRIVATE_API 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI26QWaylandTextInputManagerV3E@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI26QWaylandXdgOutputManagerV1E@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI28QWaylandIdleInhibitManagerV1E@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI30QWaylandXdgDecorationManagerV1E@Qt_6 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI31QWaylandTextureSharingExtensionE@Qt_6_PRIVATE_API 6.12.0
- _ZTV35QWaylandCompositorExtensionTemplateI32QWaylandQtTextInputMethodManagerE@Qt_6 6.12.0
+ (optional)_ZTV34QWaylandCompositorExtensionPrivate@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI18QWaylandViewporterE@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI22QWaylandIviApplicationE@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI23QWaylandQtWindowManagerE@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI24QWaylandPresentationTimeE@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI24QWaylandTextInputManagerE@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI25QWaylandXdgDialogV1GlobalE@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI26QWaylandTextInputManagerV3E@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI26QWaylandXdgOutputManagerV1E@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI28QWaylandIdleInhibitManagerV1E@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI30QWaylandXdgDecorationManagerV1E@Qt_6 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI31QWaylandTextureSharingExtensionE@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTV35QWaylandCompositorExtensionTemplateI32QWaylandQtTextInputMethodManagerE@Qt_6 6.12.0
  _ZTV35QWaylandIdleInhibitManagerV1Private@Qt_6_PRIVATE_API 6.12.0
  _ZTV36QWaylandQuickShellSurfaceItemPrivate@Qt_6_PRIVATE_API 6.12.0
  _ZTV37QWaylandQtWindowManagerQuickExtension@Qt_6 6.12.0
@@ -4199,118 +4199,118 @@ libQt6WaylandCompositor.so.6 libqt6waylandcompositor6 #MINVER#
  _ZTV45QWaylandTextureSharingExtensionQuickExtension@Qt_6 6.12.0
  _ZTV46QWaylandQtTextInputMethodManagerQuickExtension@Qt_6 6.12.0
  _ZTV46QWaylandQuickCompositorQuickExtensionContainer@Qt_6_PRIVATE_API 6.12.0
- _ZTVN15QtWaylandServer10wl_pointer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer10wl_pointer8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer10wl_pointerE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer10wl_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer10wl_surface8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer10wl_surfaceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11ivi_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11ivi_surface8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11ivi_surfaceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11wl_callback8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11wl_callback8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11wl_callbackE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11wl_keyboard8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11wl_keyboard8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11wl_keyboardE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11wl_shm_pool8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11wl_shm_pool8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11wl_shm_poolE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11wl_viewport8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11wl_viewport8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11wl_viewportE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11wp_viewport8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11wp_viewport8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11wp_viewportE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11xdg_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11xdg_surface8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11xdg_surfaceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer11xdg_wm_base8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer11xdg_wm_base8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer11xdg_wm_baseE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer12xdg_toplevel8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer12xdg_toplevel8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer12xdg_toplevelE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer13wl_compositor8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer13wl_compositor8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer13wl_compositorE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer13wl_data_offer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer13wl_data_offer8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer13wl_data_offerE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer13wl_subsurface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer13wl_subsurface8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer13wl_subsurfaceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer13wp_viewporter8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer13wp_viewporter8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer13wp_viewporterE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer13xdg_dialog_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer13xdg_dialog_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer13xdg_dialog_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer14wl_data_device8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer14wl_data_device8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer14wl_data_deviceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer14wl_data_source8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer14wl_data_source8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer14wl_data_sourceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer14xdg_positioner8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer14xdg_positioner8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer14xdg_positionerE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer14zxdg_output_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer14zxdg_output_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer14zxdg_output_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer15ivi_application8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer15ivi_application8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer15ivi_applicationE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer15wp_presentation8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer15wp_presentation8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer15wp_presentationE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer16qt_server_buffer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer16qt_server_buffer8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer16qt_server_bufferE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer16qt_windowmanager8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer16qt_windowmanager8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer16qt_windowmanagerE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer16wl_shell_surface8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer16wl_shell_surface8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer16wl_shell_surfaceE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer16wl_subcompositor8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer16wl_subcompositor8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer16wl_subcompositorE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer16xdg_wm_dialog_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer16xdg_wm_dialog_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer16xdg_wm_dialog_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer17zwp_text_input_v28ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer17zwp_text_input_v28ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer17zwp_text_input_v2E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer17zwp_text_input_v38ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer17zwp_text_input_v38ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer17zwp_text_input_v3E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer21zwp_idle_inhibitor_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer21zwp_idle_inhibitor_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer21zwp_idle_inhibitor_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer22wl_data_device_manager8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer22wl_data_device_manager8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer22wl_data_device_managerE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer22zqt_texture_sharing_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer22zqt_texture_sharing_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer22zqt_texture_sharing_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer22zxdg_output_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer22zxdg_output_manager_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer22zxdg_output_manager_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer23qt_hardware_integration8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer23qt_hardware_integration8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer23qt_hardware_integrationE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer23qt_text_input_method_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer23qt_text_input_method_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer23qt_text_input_method_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer24wp_presentation_feedback8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer24wp_presentation_feedback8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer24wp_presentation_feedbackE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer25zwp_text_input_manager_v28ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer25zwp_text_input_manager_v28ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer25zwp_text_input_manager_v2E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer25zwp_text_input_manager_v38ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer25zwp_text_input_manager_v38ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer25zwp_text_input_manager_v3E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer26zxdg_decoration_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer26zxdg_decoration_manager_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer26zxdg_decoration_manager_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer27zwp_idle_inhibit_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer27zwp_idle_inhibit_manager_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer27zwp_idle_inhibit_manager_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer27zxdg_toplevel_decoration_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer27zxdg_toplevel_decoration_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer27zxdg_toplevel_decoration_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer31qt_text_input_method_manager_v18ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer31qt_text_input_method_manager_v18ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer31qt_text_input_method_manager_v1E@Qt_6 6.12.0
- _ZTVN15QtWaylandServer6wl_shm8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer6wl_shm8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer6wl_shmE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer7wl_seat8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer7wl_seat8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer7wl_seatE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer8wl_fixes8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer8wl_fixes8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer8wl_fixesE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer8wl_shell8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer8wl_shell8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer8wl_shellE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer8wl_touch8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer8wl_touch8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer8wl_touchE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer9wl_buffer8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer9wl_buffer8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer9wl_bufferE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer9wl_output8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer9wl_output8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer9wl_outputE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer9wl_region8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer9wl_region8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer9wl_regionE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer9wl_scaler8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer9wl_scaler8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer9wl_scalerE@Qt_6 6.12.0
- _ZTVN15QtWaylandServer9xdg_popup8ResourceE@Qt_6 6.12.0
+ (optional)_ZTVN15QtWaylandServer9xdg_popup8ResourceE@Qt_6 6.12.0
  _ZTVN15QtWaylandServer9xdg_popupE@Qt_6 6.12.0
  _ZTVN22QWaylandSurfacePrivate10SubsurfaceE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN25QWaylandViewporterPrivate8ViewportE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN35QWaylandIdleInhibitManagerV1Private9InhibitorE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN9QtWayland12ClientBufferE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN9QtWayland12ServerBufferE@Qt_6_PRIVATE_API 6.12.0
- _ZTVN9QtWayland13BufferManagerE@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTVN9QtWayland13BufferManagerE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN9QtWayland18SharedMemoryBufferE@Qt_6_PRIVATE_API 6.12.0
- _ZTVN9QtWayland23ClientBufferIntegrationE@Qt_6_PRIVATE_API 6.12.0
+ (optional)_ZTVN9QtWayland23ClientBufferIntegrationE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN9QtWayland23ServerBufferIntegrationE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN9QtWayland24HardwareLayerIntegrationE@Qt_6_PRIVATE_API 6.12.0
  _ZTVN9QtWayland24QWaylandTextureOrphanageE@Qt_6_PRIVATE_API 6.12.0
