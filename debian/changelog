@@ -1,3 +1,10 @@
+qt6-wayland (6.8.0-0deepin18) unstable; urgency=medium
+
+  * Add client-Enable-flip_x-for-nested-xdg-popups.patch to infer
+    xdg_positioner anchor and flip_x for nested Qt::Popup windows.
+
+ -- pengwenhao <pengwenhao@uniontech.com>  Thu, 10 Dec 2026 19:13:00 +0800
+
 qt6-wayland (6.8.0-0deepin17) unstable; urgency=medium
 
   * fix: keep transientParent guard in qwaylandxdgshell.cpp patch to
