@@ -1,0 +1,228 @@
+Description: client: infer xdg_positioner flip constraints for popups
+ When a Qt::Popup opens from another Qt::Popup (e.g. QML Popup.Window submenus
+ or Qt applications that do not set _q_waylandPopup* properties), qtwayland
+ previously defaulted to a 1x1 anchor rect with slide_x | slide_y only, causing
+ overflowing submenus to slide back on top of their parent popup. Similarly,
+ first-level Qt::Popup windows (e.g. context menus opened from a bottom or
+ right layer-shell dock or near screen edges) could only slide to the screen
+ edge instead of flipping from the cursor anchor.
+ .
+ When no explicit _q_waylandPopup* override properties are set:
+ - For a nested Qt::Popup aligned vertically with and positioned along the left
+   or right edge of its parent Qt::Popup (computed in windowContentGeometry()
+   coordinates so custom shadow margins are handled symmetrically), derive a
+   horizontal anchor rect spanning the parent popup and include flip_x.
+ - For a first-level Qt::Popup whose parent is not a Qt::Popup, keep the 1x1
+   content-space anchor rect and include flip_x | flip_y so popups overflowing
+   the right or bottom edge flip from the cursor instead of sticking to the
+   screen edge.
+ Preserve the inferred anchor across configure-driven resizes (reposition
+ without client move) so a flipped popup resizing later does not re-derive from
+ its flipped coordinates.
+Author: pengwenhao <pengwenhao@uniontech.com>
+Forwarded: no
+Last-Update: 2026-12-11
+---
+--- a/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell.cpp
++++ b/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell.cpp
+@@ -271,6 +271,8 @@ void QWaylandXdgSurface::Popup::applyCon
+         QMargins parentMargins = m_parent->windowContentMargins() - m_parent->clientSideMargins();
+         QRect globalGeometry = geometryWithMargins.translated(m_parent->geometry().topLeft() + QPoint(parentMargins.left(), parentMargins.top()));
+         m_xdgSurface->setGeometryFromApplyConfigure(globalGeometry.topLeft(), globalGeometry.size());
++        m_appliedTopLeft = m_xdgSurface->m_window->geometry().topLeft();
++        m_hasAppliedTopLeft = true;
+     }
+     resetConfiguration();
+ }
+@@ -508,8 +510,10 @@ void QWaylandXdgSurface::setPopup(QWayla
+ {
+     Q_ASSERT(!m_toplevel && !m_popup);
+ 
+-    std::unique_ptr<Positioner> positioner = createPositioner(parent);
++    InferredPopupAnchor inferred;
++    std::unique_ptr<Positioner> positioner = createPositioner(parent, &inferred);
+     m_popup = new Popup(this, parent, positioner.get());
++    m_popup->m_inferredAnchor = inferred;
+ }
+ 
+ void QWaylandXdgSurface::setGrabPopup(QWaylandWindow *parent, QWaylandInputDevice *device, int serial)
+@@ -674,13 +678,21 @@ void QWaylandXdgSurface::setWindowPositi
+     if (m_popup->version() < XDG_POPUP_REPOSITIONED_SINCE_VERSION)
+         return;
+ 
+-    std::unique_ptr<Positioner> positioner = createPositioner(m_window->transientParent());
++    const bool reusedAppliedPos = m_popup->m_hasAppliedTopLeft
++        && m_popup->m_appliedTopLeft == m_window->geometry().topLeft();
++    if (!reusedAppliedPos)
++        m_popup->m_hasAppliedTopLeft = false;
++
++    InferredPopupAnchor inferred;
++    std::unique_ptr<Positioner> positioner = createPositioner(m_window->transientParent(), &inferred);
++    m_popup->m_inferredAnchor = inferred;
+     m_popup->m_waitingForRepositionSerial++;
+     m_popup->reposition(positioner->object(), m_popup->m_waitingForRepositionSerial);
+     m_popup->m_waitingForReposition = true;
+ }
+ 
+-std::unique_ptr<QWaylandXdgSurface::Positioner> QWaylandXdgSurface::createPositioner(QWaylandWindow *parent)
++std::unique_ptr<QWaylandXdgSurface::Positioner> QWaylandXdgSurface::createPositioner(
++        QWaylandWindow *parent, InferredPopupAnchor *inferredOut)
+ {
+     std::unique_ptr<Positioner> positioner(new Positioner(m_shell));
+     // set_popup expects a position relative to the parent
+@@ -690,14 +702,97 @@ std::unique_ptr<QWaylandXdgSurface::Posi
+ 
+     // These property overrides may be removed when public API becomes available
+     QRect placementAnchor = m_window->window()->property("_q_waylandPopupAnchorRect").toRect();
++    const QVariant anchorVariant = m_window->window()->property("_q_waylandPopupAnchor");
++    const QVariant popupGravityVariant = m_window->window()->property("_q_waylandPopupGravity");
++    const QVariant constraintAdjustmentVariant = m_window->window()->property("_q_waylandPopupConstraintAdjustment");
++
++    uint32_t anchor = QtWayland::xdg_positioner::anchor_top_left;
++    uint32_t gravity = QtWayland::xdg_positioner::gravity_bottom_right;
++    uint32_t constraintAdjustment = QtWayland::xdg_positioner::constraint_adjustment_slide_x
++                                  | QtWayland::xdg_positioner::constraint_adjustment_slide_y;
++
++    bool anchorInContentSpace = false;
+     if (!placementAnchor.isValid()) {
+-        placementAnchor = QRect(m_window->geometry().topLeft() - parent->geometry().topLeft(), QSize(1,1));
++        const bool hasExplicitProps = anchorVariant.isValid()
++            || popupGravityVariant.isValid()
++            || constraintAdjustmentVariant.isValid();
++        const bool canReuseInferred = !hasExplicitProps
++            && m_popup && m_popup->m_inferredAnchor.valid
++            && m_popup->m_hasAppliedTopLeft
++            && m_popup->m_appliedTopLeft == m_window->geometry().topLeft();
++
++        if (canReuseInferred) {
++            placementAnchor = m_popup->m_inferredAnchor.anchorRect;
++            anchor = m_popup->m_inferredAnchor.anchor;
++            gravity = m_popup->m_inferredAnchor.gravity;
++            constraintAdjustment = m_popup->m_inferredAnchor.constraintAdjustment;
++            anchorInContentSpace = true;
++            if (inferredOut)
++                *inferredOut = m_popup->m_inferredAnchor;
++        } else {
++            const QPoint relPos = m_window->geometry().topLeft() - parent->geometry().topLeft();
++            const QPoint relContentPos = relPos
++                + QPoint(windowMargins.left() - parentMargins.left(),
++                         windowMargins.top() - parentMargins.top());
++            const QSize parentContentSize = parent->windowContentGeometry().size();
++            const int parentW = parentContentSize.width();
++            const int parentH = parentContentSize.height();
++            const int childW = windowGeometry.width();
++            const int childH = windowGeometry.height();
++            const bool isNestedPopup = !hasExplicitProps
++                && m_window->window()->type() == Qt::Popup
++                && parent->window()->type() == Qt::Popup
++                && parentW >= 2 && parentH > 0 && childW > 0 && childH > 0;
++            const bool verticallyOverlaps = relContentPos.y() < parentH
++                && relContentPos.y() + childH > 0;
++
++            constexpr int maxSideOverlap = 16;
++            constexpr int maxSideGap = 16;
++            const int overlapLimit = qMin(maxSideOverlap, (parentW - 1) / 2);
++
++            if (isNestedPopup && verticallyOverlaps
++                && relContentPos.x() >= parentW - overlapLimit
++                && relContentPos.x() <= parentW + maxSideGap) {
++                const int gap = relContentPos.x() - parentW;
++                placementAnchor = QRect(-gap, relContentPos.y(), parentW + 2 * gap, 1);
++                anchor = QtWayland::xdg_positioner::anchor_top_right;
++                gravity = QtWayland::xdg_positioner::gravity_bottom_right;
++                constraintAdjustment |= QtWayland::xdg_positioner::constraint_adjustment_flip_x;
++                anchorInContentSpace = true;
++            } else if (isNestedPopup && verticallyOverlaps
++                       && relContentPos.x() < 0
++                       && relContentPos.x() + childW >= -maxSideGap
++                       && relContentPos.x() + childW <= overlapLimit) {
++                const int gap = -(relContentPos.x() + childW);
++                placementAnchor = QRect(-gap, relContentPos.y(), parentW + 2 * gap, 1);
++                anchor = QtWayland::xdg_positioner::anchor_top_left;
++                gravity = QtWayland::xdg_positioner::gravity_bottom_left;
++                constraintAdjustment |= QtWayland::xdg_positioner::constraint_adjustment_flip_x;
++                anchorInContentSpace = true;
++            } else if (!hasExplicitProps
++                       && m_window->window()->type() == Qt::Popup
++                       && parent->window()->type() != Qt::Popup) {
++                placementAnchor = QRect(relContentPos, QSize(1, 1));
++                constraintAdjustment |= QtWayland::xdg_positioner::constraint_adjustment_flip_x
++                                      | QtWayland::xdg_positioner::constraint_adjustment_flip_y;
++                anchorInContentSpace = true;
++            } else {
++                placementAnchor = QRect(relPos, QSize(1, 1));
++            }
++
++            if (anchorInContentSpace && inferredOut) {
++                *inferredOut = InferredPopupAnchor{
++                    true, placementAnchor, anchor, gravity, constraintAdjustment
++                };
++            }
++        }
++    }
++
++    if (!anchorInContentSpace) {
++        placementAnchor.translate(windowMargins.left(), windowMargins.top());
++        placementAnchor.translate(-parentMargins.left(), -parentMargins.top());
+     }
+-    placementAnchor.translate(windowMargins.left(), windowMargins.top());
+-    placementAnchor.translate(-parentMargins.left(), -parentMargins.top());
+ 
+-    uint32_t anchor = QtWayland::xdg_positioner::anchor_top_left;
+-    const QVariant anchorVariant = m_window->window()->property("_q_waylandPopupAnchor");
+     if (anchorVariant.isValid()) {
+         switch (anchorVariant.value<Qt::Edges>()) {
+         case Qt::Edges():
+@@ -730,8 +825,6 @@ std::unique_ptr<QWaylandXdgSurface::Posi
+         }
+     }
+ 
+-    uint32_t gravity = QtWayland::xdg_positioner::gravity_bottom_right;
+-    const QVariant popupGravityVariant = m_window->window()->property("_q_waylandPopupGravity");
+     if (popupGravityVariant.isValid()) {
+         switch (popupGravityVariant.value<Qt::Edges>()) {
+         case Qt::Edges():
+@@ -764,8 +857,6 @@ std::unique_ptr<QWaylandXdgSurface::Posi
+         }
+     }
+ 
+-    uint32_t constraintAdjustment = QtWayland::xdg_positioner::constraint_adjustment_slide_x | QtWayland::xdg_positioner::constraint_adjustment_slide_y;
+-    const QVariant constraintAdjustmentVariant = m_window->window()->property("_q_waylandPopupConstraintAdjustment");
+     if (constraintAdjustmentVariant.isValid()) {
+         constraintAdjustment = constraintAdjustmentVariant.toUInt();
+     }
+--- a/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell_p.h
++++ b/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell_p.h
+@@ -122,6 +122,14 @@ private:
+         ~Positioner() override;
+     };
+ 
++    struct InferredPopupAnchor {
++        bool valid = false;
++        QRect anchorRect;
++        uint32_t anchor = 0;
++        uint32_t gravity = 0;
++        uint32_t constraintAdjustment = 0;
++    };
++
+     class Popup : public QtWayland::xdg_popup {
+     public:
+         Popup(QWaylandXdgSurface *xdgSurface, QWaylandWindow *parent, Positioner *positioner);
+@@ -143,12 +151,16 @@ private:
+         QRect m_pendingGeometry;
+         bool m_waitingForReposition = false;
+         uint32_t m_waitingForRepositionSerial = 0;
++        InferredPopupAnchor m_inferredAnchor;
++        bool m_hasAppliedTopLeft = false;
++        QPoint m_appliedTopLeft;
+     };
+ 
+     void setToplevel();
+     void setPopup(QWaylandWindow *parent);
+     void setGrabPopup(QWaylandWindow *parent, QWaylandInputDevice *device, int serial);
+-    std::unique_ptr<Positioner> createPositioner(QWaylandWindow *parent);
++    std::unique_ptr<Positioner> createPositioner(QWaylandWindow *parent,
++                                                 InferredPopupAnchor *inferredOut = nullptr);
+ 
+     QWaylandXdgShell *m_shell = nullptr;
+     QWaylandWindow *m_window = nullptr;
