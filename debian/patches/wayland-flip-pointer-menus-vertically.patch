@@ -1,0 +1,22 @@
+Description: Apply the Wayland menu flip policy independently of the control rectangle
+ Use the implicit position for pointer-triggered menus. Keep RTL mirroring
+ specific to control geometry and apply explicit properties last.
+Origin: vendor
+Forwarded: no
+
+--- a/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell.cpp
++++ b/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell.cpp
+@@ -699,8 +699,11 @@
+                                   | XdgPositioner::constraint_adjustment_slide_y;
+
+     const QRect control = window->property("_q_waylandPopupControlRect").toRect();
+-    if (control.isValid()) {
+-        const QByteArray type = window->property("_q_waylandPopupControlType").toByteArray();
++    const QByteArray type = window->property("_q_waylandPopupControlType").toByteArray();
++    // A pointer menu uses the requested position, including any RTL offset.
++    if (type == "menu" && !control.isValid()) {
++        constraintAdjustment |= XdgPositioner::constraint_adjustment_flip_y;
++    } else if (control.isValid()) {
+         const bool rtl = QGuiApplication::isRightToLeft();
+         // Control coordinates already exclude the popup's own margins.
+         placementAnchor = QHighDpi::toNativeLocalPosition(control, parent->window());

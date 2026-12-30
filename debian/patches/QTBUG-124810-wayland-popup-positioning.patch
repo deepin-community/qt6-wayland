@@ -1,0 +1,84 @@
+Description: Use widget anchors for Wayland popups so submenus can flip at
+ screen edges
+ Adapt the upstream Qt 6.11 change to separate Qt 6.8 packages using
+ optional QWindow properties instead of extending the native interface.
+ Includes fixes from dccaa9fdf7e (popup margins) and bb68a854164 (RTL).
+Origin: backport, https://code.qt.io/cgit/qt/qtbase.git/commit/?id=4eed22e67ed98ec2565be84a4838955af0faf8b0
+Bug: https://qt-project.atlassian.net/browse/QTBUG-124810
+Forwarded: not-needed
+
+--- a/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell.cpp
++++ b/src/plugins/shellintegration/xdg-shell/qwaylandxdgshell.cpp
+@@ -17,6 +17,7 @@
+
+ #include <QtGui/QGuiApplication>
+ #include <QtGui/private/qwindow_p.h>
++#include <QtGui/private/qhighdpiscaling_p.h>
+
+ QT_BEGIN_NAMESPACE
+
+@@ -688,15 +689,42 @@ std::unique_ptr<QWaylandXdgSurface::Posi
+     QMargins windowMargins = m_window->windowContentMargins() - m_window->clientSideMargins();
+     QMargins parentMargins = parent->windowContentMargins() - parent->clientSideMargins();
+
+-    // These property overrides may be removed when public API becomes available
+-    QRect placementAnchor = m_window->window()->property("_q_waylandPopupAnchorRect").toRect();
+-    if (!placementAnchor.isValid()) {
+-        placementAnchor = QRect(m_window->geometry().topLeft() - parent->geometry().topLeft(), QSize(1,1));
+-    }
++    using XdgPositioner = QtWayland::xdg_positioner;
++    QWindow *window = m_window->window();
++    QRect placementAnchor(m_window->geometry().topLeft() - parent->geometry().topLeft(), QSize(1, 1));
+     placementAnchor.translate(windowMargins.left(), windowMargins.top());
++    uint32_t anchor = XdgPositioner::anchor_top_left;
++    uint32_t gravity = XdgPositioner::gravity_bottom_right;
++    uint32_t constraintAdjustment = XdgPositioner::constraint_adjustment_slide_x
++                                  | XdgPositioner::constraint_adjustment_slide_y;
++
++    const QRect control = window->property("_q_waylandPopupControlRect").toRect();
++    if (control.isValid()) {
++        const QByteArray type = window->property("_q_waylandPopupControlType").toByteArray();
++        const bool rtl = QGuiApplication::isRightToLeft();
++        // Control coordinates already exclude the popup's own margins.
++        placementAnchor = QHighDpi::toNativeLocalPosition(control, parent->window());
++        gravity = rtl ? XdgPositioner::gravity_bottom_left : XdgPositioner::gravity_bottom_right;
++        if (type == "submenu") {
++            anchor = rtl ? XdgPositioner::anchor_top_left : XdgPositioner::anchor_top_right;
++            constraintAdjustment = XdgPositioner::constraint_adjustment_flip_x
++                                 | XdgPositioner::constraint_adjustment_slide_y;
++        } else if (type == "menu" || type == "combobox") {
++            anchor = rtl ? XdgPositioner::anchor_bottom_right : XdgPositioner::anchor_bottom_left;
++            constraintAdjustment |= XdgPositioner::constraint_adjustment_flip_y;
++        } else if (type == "tooltip") {
++            anchor = rtl ? XdgPositioner::anchor_bottom_left : XdgPositioner::anchor_bottom_right;
++            constraintAdjustment |= XdgPositioner::constraint_adjustment_flip_x
++                                  | XdgPositioner::constraint_adjustment_flip_y;
++        }
++    }
++
++    // Explicit application overrides take precedence over widget hints.
++    const QRect overrideRect = window->property("_q_waylandPopupAnchorRect").toRect();
++    if (overrideRect.isValid())
++        placementAnchor = overrideRect.translated(windowMargins.left(), windowMargins.top());
+     placementAnchor.translate(-parentMargins.left(), -parentMargins.top());
+
+-    uint32_t anchor = QtWayland::xdg_positioner::anchor_top_left;
+     const QVariant anchorVariant = m_window->window()->property("_q_waylandPopupAnchor");
+     if (anchorVariant.isValid()) {
+         switch (anchorVariant.value<Qt::Edges>()) {
+@@ -730,7 +758,6 @@ std::unique_ptr<QWaylandXdgSurface::Posi
+         }
+     }
+
+-    uint32_t gravity = QtWayland::xdg_positioner::gravity_bottom_right;
+     const QVariant popupGravityVariant = m_window->window()->property("_q_waylandPopupGravity");
+     if (popupGravityVariant.isValid()) {
+         switch (popupGravityVariant.value<Qt::Edges>()) {
+@@ -764,7 +791,6 @@ std::unique_ptr<QWaylandXdgSurface::Posi
+         }
+     }
+
+-    uint32_t constraintAdjustment = QtWayland::xdg_positioner::constraint_adjustment_slide_x | QtWayland::xdg_positioner::constraint_adjustment_slide_y;
+     const QVariant constraintAdjustmentVariant = m_window->window()->property("_q_waylandPopupConstraintAdjustment");
+     if (constraintAdjustmentVariant.isValid()) {
+         constraintAdjustment = constraintAdjustmentVariant.toUInt();
